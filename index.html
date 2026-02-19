@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>Elite Infographic Prompt Generator</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    padding: 30px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+    color: gold;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: none;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px;
+    width: 100%;
+    background: gold;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: orange;
+}
+
+#output {
+    margin-top: 20px;
+    background: black;
+    padding: 15px;
+    white-space: pre-wrap;
+    border-radius: 6px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Elite Infographic Prompt Generator</h1>
+
+<label>Tajuk Infografik</label>
+<input id="tajuk">
+
+<label>Tujuan</label>
+<input id="tujuan">
+
+<label>Audience</label>
+<input id="audience">
+
+<label>Point (pisahkan dengan baris baru)</label>
+<textarea id="points" rows="5"></textarea>
+
+<label>Style</label>
+<input id="style" placeholder="modern luxury, minimalist premium">
+
+<label>Mood</label>
+<input id="mood" placeholder="premium, professional">
+
+<label>Primary Color</label>
+<input id="color1">
+
+<label>Secondary Color</label>
+<input id="color2">
+
+<label>Accent Color</label>
+<input id="color3">
+
+<label>Background</label>
+<input id="background">
+
+<label>Icon Style</label>
+<input id="icon">
+
+<button onclick="generatePrompt()">GENERATE PROMPT</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+function generatePrompt() {
+
+let tajuk = document.getElementById("tajuk").value;
+let tujuan = document.getElementById("tujuan").value;
+let audience = document.getElementById("audience").value;
+let points = document.getElementById("points").value;
+let style = document.getElementById("style").value;
+let mood = document.getElementById("mood").value;
+let color1 = document.getElementById("color1").value;
+let color2 = document.getElementById("color2").value;
+let color3 = document.getElementById("color3").value;
+let background = document.getElementById("background").value;
+let icon = document.getElementById("icon").value;
+
+let formattedPoints = points.split("\n").map((p,i)=>`${i+1}. ${p}`).join("\n");
+
+let prompt = `You are an elite-level graphic designer, visual strategist, and infographic specialist.
+
+OBJECTIVE:
+Create infographic about: ${tajuk}
+
+PRIMARY GOAL:
+${tujuan}
+
+TARGET AUDIENCE:
+${audience}
+
+CONTENT:
+
+Main Title:
+${tajuk}
+
+Key Points:
+${formattedPoints}
+
+STYLE:
+${style}
+
+MOOD:
+${mood}
+
+COLOR SYSTEM:
+Primary: ${color1}
+Secondary: ${color2}
+Accent: ${color3}
+
+BACKGROUND:
+${background}
+
+ICON STYLE:
+${icon}
+
+LAYOUT:
+modern grid layout, clean spacing, visual hierarchy
+
+QUALITY:
+ultra detailed, 4K resolution, professional, premium, cinematic
+
+FORMAT:
+vertical 4:5, social media optimized`;
+
+document.getElementById("output").innerText = prompt;
+
+}
+
+</script>
+
+</body>
+</html>
